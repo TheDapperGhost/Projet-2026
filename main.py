@@ -1,12 +1,12 @@
-import pygame
-import os
+import pygame  # noqa: I001
+import os  # noqa: F401
 
 pygame.init()
 
 #### Paramètres liés à la fenêtre ####
 largeur, hauteur = 850, 600
 ecran = pygame.display.set_mode((largeur, hauteur))
-pygame.display.set_caption("Mon jeu de combat - tour par tour")
+pygame.display.set_caption("Combat - Pokémon tour par tour")
 
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
@@ -37,7 +37,7 @@ def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
         images.append(frame)
     return images
 
-def nombre_total_frames(frames_par_action):
+def nombre_total_frames(frames_par_action: dict):
     """
     Calcule le nombre total de frames (toutes actions confondues) d'un
     personnage, à partir de son dictionnaire de frames par action.
@@ -53,7 +53,10 @@ def nombre_total_frames(frames_par_action):
         dictionnaire.
     """
     # À compléter !
-    pass
+    result = 0
+    for i in frames_par_action.values():
+        result += i
+    return result
 
-FRAMES_PERSO1 = {"idle": 4, "marche": 6, "attaque": 3}
+FRAMES_PERSO1: dict[str, int] = {"idle": 10, "course": 16, "attaque": 7, "touché": 4}
 print("Nombre total de frames :", nombre_total_frames(FRAMES_PERSO1))
