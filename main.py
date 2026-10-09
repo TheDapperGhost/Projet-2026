@@ -2,7 +2,6 @@ import pygame  # noqa: I001
 import os  # noqa: F401
 
 pygame.init()
-print("TESTTTTTTTTTT")
 #### Paramètres liés à la fenêtre ####
 largeur, hauteur = 850, 600
 ecran = pygame.display.set_mode((largeur, hauteur))
@@ -58,5 +57,50 @@ def nombre_total_frames(frames_par_action: dict):
         result += i
     return result
 
+class Personnage:
+    def __init__(self, nom, position, dossier_images, frames_par_action, taille_sprite, pv_initial, force):
+        """
+        Crée un nouveau personnage.
+
+        Paramètres :
+        -----------
+            nom (str) : le nom du personnage.
+            position (tuple) : (x, y) position à l'écran (fixe, le personnage
+                ne se déplace pas).
+            dossier_images (str) : dossier contenant un fichier par action
+                (idle.png, marche.png, attaque.png), chacun une feuille de sprites.
+            frames_par_action (dict) : nombre de frames pour chaque action, par
+                exemple {"idle": 4, "marche": 6, "attaque": 3}.
+            taille_sprite (tuple) : (largeur, hauteur) à laquelle redimensionner les sprites.
+            pv_initial (int) : les points de vie de départ (aussi les PV maximum).
+            force (int) : la force de frappe du personnage.
+
+        Ne retourne rien, mais doit initialiser :
+        - nom, position, pv_initial, pv_courant (ils sont égaux aux pv_initial au départ), force ;
+        - en_defense (booléen, False au départ) ;
+        - action_courante (= "idle" au départ) ;
+        - frame_index (= 0 au départ).
+
+        Les deux lignes ci-dessous vous sont données : elles chargent les
+        sprites dans frames et démarrent le chronomètre d'animation
+        dernier_changement. À vous d'ajouter le reste.
+        """
+        self.frames = {}
+        for action in ["idle", "marche", "attaque"]:
+            self.frames[action] = charger_feuille_sprites(
+                dossier_images + "/" + action + ".png",
+                frames_par_action[action], taille_sprite)
+        self.dernier_changement = pygame.time.get_ticks()
+
+        # À compléter !
+        pass
+
+    # Ajoutez ici vos accesseurs
+
+
 FRAMES_PERSO1: dict[str, int] = {"idle": 10, "course": 16, "attaque": 7, "touché": 4}
 print("Nombre total de frames :", nombre_total_frames(FRAMES_PERSO1))
+perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
+print("Nom :", perso1.get_nom())
+print("PV courants :", perso1.get_pv_courant())
+
