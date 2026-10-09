@@ -2,7 +2,7 @@ import pygame  # noqa: I001
 import os  # noqa: F401
 
 pygame.init()
-
+print("TESTTTTTTTTTT")
 #### Paramètres liés à la fenêtre ####
 largeur, hauteur = 850, 600
 ecran = pygame.display.set_mode((largeur, hauteur))
