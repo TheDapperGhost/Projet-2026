@@ -107,10 +107,12 @@ class Personnage:
     def set(self, content_to_modify: str, value:str):
         setattr(self, content_to_modify, value)
 
-FRAMES_PERSO1: dict[str, int] = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
-perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
-print("Nom :", perso1.get("nom"))
-print("PV courants :", perso1.get("pv_courant"))
-perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
-print("Nom :", perso1.get("nom"))
-print("PV courants :", perso1.get("pv_courant"))
+
+if __name__ == "__main__":
+    FRAMES_PERSO1: dict[str, int] = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+    print("Nom :", perso1.get("nom"))
+    print("PV courants :", perso1.get("pv_courant"))
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
+    print("Nom :", perso1.get("nom"))
+    print("PV courants :", perso1.get("pv_courant"))
