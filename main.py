@@ -86,21 +86,31 @@ class Personnage:
         dernier_changement. À vous d'ajouter le reste.
         """
         self.frames = {}
-        for action in ["idle", "marche", "attaque"]:
+        for action in ["IDLE", "RUN", "ATTACK", "HURT"]:
             self.frames[action] = charger_feuille_sprites(
                 dossier_images + "/" + action + ".png",
                 frames_par_action[action], taille_sprite)
         self.dernier_changement = pygame.time.get_ticks()
 
-        # À compléter !
-        pass
+        # Définitions
+        self.nom: str = nom
+        self.position: tuple[int] = position
+        self.pv_initial = pv_initial
+        self.force : int= force
+        self.en_defense: bool = False
+
 
     # Ajoutez ici vos accesseurs
+    def get(self, value: str):
+        return getattr(self, value)
+    
+    def set(self, content_to_modify: str, value:str):
+        setattr(self, content_to_modify, value)
 
-
-FRAMES_PERSO1: dict[str, int] = {"idle": 10, "course": 16, "attaque": 7, "touché": 4}
-print("Nombre total de frames :", nombre_total_frames(FRAMES_PERSO1))
+FRAMES_PERSO1: dict[str, int] = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
+perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+print("Nom :", perso1.get("nom"))
+print("PV courants :", perso1.get("pv_courant"))
 perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
-print("Nom :", perso1.get_nom())
-print("PV courants :", perso1.get_pv_courant())
-
+print("Nom :", perso1.get("nom"))
+print("PV courants :", perso1.get("pv_courant"))
