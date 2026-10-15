@@ -88,7 +88,7 @@ class Personnage:
         self.frames = {}
         for action in ["IDLE", "RUN", "ATTACK", "HURT"]:
             self.frames[action] = charger_feuille_sprites(
-                dossier_images + "/" + action + ".png",
+                dossier_images + "/" + action + ".bmp",
                 frames_par_action[action], taille_sprite)
         self.dernier_changement = pygame.time.get_ticks()
 
@@ -98,6 +98,7 @@ class Personnage:
         self.pv_initial = pv_initial
         self.force : int= force
         self.en_defense: bool = False
+        self.pv_courant = pv_initial
 
 
     # Ajoutez ici vos accesseurs
@@ -110,9 +111,6 @@ class Personnage:
 
 if __name__ == "__main__":
     FRAMES_PERSO1: dict[str, int] = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
-    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
-    print("Nom :", perso1.get("nom"))
-    print("PV courants :", perso1.get("pv_courant"))
-    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "src/images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     print("Nom :", perso1.get("nom"))
     print("PV courants :", perso1.get("pv_courant"))
