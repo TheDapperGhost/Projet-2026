@@ -156,7 +156,10 @@ class Personnage:
 
         Ne retourne rien.
         """
-        pass
+        self.action_courante = "attaque"
+        adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
+        adversaire.set("action_courante", "hurt")
+
 
 def jeu():
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
@@ -180,9 +183,9 @@ def jeu():
         pygame.display.flip()
 
 if __name__ == "__main__":
-    def test_personnage():
+    '''def test_personnage():
         print("Nom :", perso1.get("nom"))
-        print("PV courants :", perso1.get("pv_courant"))
+        print("PV courants :", perso1.get("pv_courant"))'''
     
     FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
     FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
