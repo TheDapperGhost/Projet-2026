@@ -159,10 +159,11 @@ class Personnage:
         pass
 
 def jeu():
-    FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
+    '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
-    FRAMES_PERSO2 = {"idle": 10, "marche": 6, "attaque": 4}
-    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
+    FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
+    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
+'''
 
     continuer = True
     while continuer:
@@ -182,12 +183,14 @@ if __name__ == "__main__":
     def test_personnage():
         print("Nom :", perso1.get("nom"))
         print("PV courants :", perso1.get("pv_courant"))
+    
     FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
-    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
-    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
     perso2.animer()
-    ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get_position())
-    ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get_position())
+    ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get("position"))
+    ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get("position"))
+
     jeu()
     pygame.quit()
