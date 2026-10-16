@@ -104,7 +104,7 @@ class Personnage:
         self.action_courante = "idle"
         self.frame_index = 0
 
-    # Ajoutez ici vos accesseurs
+    # accesseurs
     def get(self, value: str):
         return getattr(self, value)
     
@@ -131,7 +131,6 @@ class Personnage:
           "idle" : ainsi une animation ponctuelle comme "attaque" s'arrête
           toute seule une fois jouée, au lieu de se répéter à l'infini.
         """
-        # À compléter !
         actuel = pygame.time.get_ticks()
         if actuel - self.dernier_changement >= DUREE_FRAME:
             self.dernier_changement = actuel
@@ -157,7 +156,6 @@ class Personnage:
 
         Ne retourne rien.
         """
-        # À compléter !
         pass
 
 def jeu():
@@ -182,15 +180,14 @@ def jeu():
 
 if __name__ == "__main__":
     def test_personnage():
-        FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
-        perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
-        FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
-        perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
-        perso2.animer()
-        ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get_position())
-        ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get_position())
         print("Nom :", perso1.get("nom"))
         print("PV courants :", perso1.get("pv_courant"))
-    test_personnage()
+    FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+    FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
+    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
+    perso2.animer()
+    ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get_position())
+    ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get_position())
     jeu()
     pygame.quit()
