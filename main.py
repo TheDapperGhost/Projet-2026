@@ -135,7 +135,7 @@ class Personnage:
             pygame.time.get_ticks()
             if self.frame_index == len(self.frames[self.action_courante]):
                 # remettre à l'image 0
-                self.action_courante = IDLE
+                self.action_courante = "IDLE"
 
 
 def jeu():
@@ -148,7 +148,7 @@ def jeu():
             if event.type == pygame.QUIT:
                 continuer = False
 
-        ecran.fill((30, 30, 30))
+        ecran.fill((20, 30, 40))
         perso1.animer()
         image_actuelle = perso1.frames[perso1.action_courante][perso1.frame_index]
         ecran.blit(image_actuelle, perso1.get("position"))
