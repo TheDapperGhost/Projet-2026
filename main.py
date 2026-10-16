@@ -140,7 +140,7 @@ class Personnage:
 
 
 def jeu():
-    FRAMES_PERSO1 = {"IDLE": 4, "RUN": 6, "ATTACK": 3}
+    FRAMES_PERSO1 = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
 
     continuer = True
