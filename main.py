@@ -88,7 +88,7 @@ class Personnage:
         dernier_changement. À vous d'ajouter le reste.
         """
         self.frames = {}
-        for action in ["IDLE", "RUN", "ATTACK", "HURT"]:
+        for action in ["idle", "marche", "attaque"]:
             self.frames[action] = charger_feuille_sprites(
                 dossier_images + "/" + action + ".bmp",
                 frames_par_action[action], taille_sprite)
@@ -101,6 +101,8 @@ class Personnage:
         self.force : int= force
         self.en_defense: bool = False
         self.pv_courant = pv_initial
+        self.action_courante = "idle"
+        self.frame_index = 0
 
     # Ajoutez ici vos accesseurs
     def get(self, value: str):
@@ -130,17 +132,32 @@ class Personnage:
           toute seule une fois jouée, au lieu de se répéter à l'infini.
         """
         # À compléter !
+<<<<<<< HEAD
         if pygame.time.get_ticks() - self.dernier_changement >= DUREE_FRAME:
             self.frame_index += 1
             self.dernier_changement: int = pygame.time.get_ticks()
             if self.frame_index == len(self.frames[self.action_courante]):
                 self.frame_index = 0
-                self.action_courante = "IDLE"
+                self.action_courante = "idle"
                 self.dernier_changement = pygame.time.get_ticks()
 
 
 def jeu():
-    FRAMES_PERSO1 = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
+    FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
+=======
+        def animer(self):
+                actuel = pygame.time.get_ticks()
+                if actuel - self.dernier_changement >= DUREE_FRAME:
+                    self.dernier_changement = actuel
+                    self.frame_index += 1
+                    if self.frame_index >= len(self.frames[self.action_courante]):
+                        self.frame_index = 0
+                        self.action_courante = "idle"
+
+
+def jeu():
+    FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
+>>>>>>> 1764e26 (Fixed file names to make it work with the list and fixed the animer function)
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
 
     continuer = True
@@ -157,7 +174,7 @@ def jeu():
 
 if __name__ == "__main__":
     def test_personnage():
-        FRAMES_PERSO1: dict[str, int] = {"IDLE": 10, "RUN": 16, "ATTACK": 7, "HURT": 4}
+        FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
         perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
         print("Nom :", perso1.get("nom"))
         print("PV courants :", perso1.get("pv_courant"))
