@@ -132,7 +132,6 @@ class Personnage:
           toute seule une fois jouée, au lieu de se répéter à l'infini.
         """
         # À compléter !
-<<<<<<< HEAD
         if pygame.time.get_ticks() - self.dernier_changement >= DUREE_FRAME:
             self.frame_index += 1
             self.dernier_changement: int = pygame.time.get_ticks()
@@ -144,20 +143,6 @@ class Personnage:
 
 def jeu():
     FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
-=======
-        def animer(self):
-                actuel = pygame.time.get_ticks()
-                if actuel - self.dernier_changement >= DUREE_FRAME:
-                    self.dernier_changement = actuel
-                    self.frame_index += 1
-                    if self.frame_index >= len(self.frames[self.action_courante]):
-                        self.frame_index = 0
-                        self.action_courante = "idle"
-
-
-def jeu():
-    FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
->>>>>>> 1764e26 (Fixed file names to make it work with the list and fixed the animer function)
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
 
     continuer = True
