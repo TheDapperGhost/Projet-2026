@@ -7,7 +7,7 @@ largeur, hauteur = 850, 600
 ecran = pygame.display.set_mode((largeur, hauteur))
 pygame.display.set_caption("Combat - Pokémon tour par tour")
 
-DUREE_FRAME = 150  # duree d'affichage (en ms) d'une frame d'animation avant de passer a la suivante
+DUREE_FRAME = 130  # duree d'affichage (en ms) d'une frame d'animation avant de passer a la suivante
 
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
