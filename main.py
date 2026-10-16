@@ -173,7 +173,7 @@ def jeu():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 continuer = False
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_UP:
                 perso1.frappe(perso2)
 
         ecran.fill((20, 30, 40))
