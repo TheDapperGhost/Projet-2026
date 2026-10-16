@@ -7,6 +7,8 @@ largeur, hauteur = 850, 600
 ecran = pygame.display.set_mode((largeur, hauteur))
 pygame.display.set_caption("Combat - Pokémon tour par tour")
 
+DUREE_FRAME = 150  # duree d'affichage (en ms) d'une frame d'animation avant de passer a la suivante
+
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
     Découpe une feuille de sprites (une image contenant plusieurs frames
@@ -100,7 +102,6 @@ class Personnage:
         self.en_defense: bool = False
         self.pv_courant = pv_initial
 
-
     # Ajoutez ici vos accesseurs
     def get(self, value: str):
         return getattr(self, value)
@@ -108,6 +109,50 @@ class Personnage:
     def set(self, content_to_modify: str, value:str):
         setattr(self, content_to_modify, value)
 
+    def animer(self):
+        """
+        Met à jour l'animation du personnage : passe à l'image suivante de
+        l'action en cours quand assez de temps s'est écoulé depuis le dernier
+        changement d'image (voir DUREE_FRAME).
+
+        Ne prend pas de paramètre (à part self) et ne retourne rien. Il y a
+        deux cas possibles :
+        - si moins de DUREE_FRAME millisecondes se sont écoulées depuis
+          self.dernier_changement : il n'y a rien à faire, on garde la même
+          image ;
+        - sinon : on passe à l'image suivante (self.frame_index augmente de 1)
+          et on remet self.dernier_changement à l'heure actuelle
+          (pygame.time.get_ticks()) pour relancer le chronomètre. Si on arrive
+          à la fin de la liste d'images de l'action en cours (self.frame_index
+          est alors égal à la longueur de self.frames[self.action_courante]),
+          on revient à l'image 0 et on remet aussi self.action_courante à
+          "idle" : ainsi une animation ponctuelle comme "attaque" s'arrête
+          toute seule une fois jouée, au lieu de se répéter à l'infini.
+        """
+        # À compléter !
+        if DUREE_FRAME > self.dernier_changement:
+            self.frame_index += 1
+            pygame.time.get_ticks()
+            if self.frame_index == len(self.frames[self.action_courante]):
+                # remettre à l'image 0
+                self.action_courante = IDLE
+
+
+def jeu():
+    FRAMES_PERSO1 = {"idle": 4, "marche": 6, "attaque": 3}
+    perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1", FRAMES_PERSO1, (150, 150), 250, 20)
+
+    continuer = True
+    while continuer:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                continuer = False
+
+        ecran.fill((30, 30, 30))
+        perso1.animer()
+        image_actuelle = perso1.frames[perso1.action_courante][perso1.frame_index]
+        ecran.blit(image_actuelle, perso1.get("position"))
+        pygame.display.flip()
 
 if __name__ == "__main__":
     def test_personnage():
@@ -116,3 +161,5 @@ if __name__ == "__main__":
         print("Nom :", perso1.get("nom"))
         print("PV courants :", perso1.get("pv_courant"))
     test_personnage()
+    jeu()
+    pygame.quit()
