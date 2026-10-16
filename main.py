@@ -163,7 +163,7 @@ def jeu():
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
     perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
-'''
+''' # car déjà définis dans if __name__ == "__main__"
 
     continuer = True
     while continuer:
