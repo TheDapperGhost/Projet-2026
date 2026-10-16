@@ -132,13 +132,13 @@ class Personnage:
           toute seule une fois jouée, au lieu de se répéter à l'infini.
         """
         # À compléter !
-        if pygame.time.get_ticks() - self.dernier_changement >= DUREE_FRAME:
+        actuel = pygame.time.get_ticks()
+        if actuel - self.dernier_changement >= DUREE_FRAME:
+            self.dernier_changement = actuel
             self.frame_index += 1
-            self.dernier_changement: int = pygame.time.get_ticks()
-            if self.frame_index == len(self.frames[self.action_courante]):
+            if self.frame_index >= len(self.frames[self.action_courante]):
                 self.frame_index = 0
                 self.action_courante = "idle"
-                self.dernier_changement = pygame.time.get_ticks()
 
 
 def jeu():
