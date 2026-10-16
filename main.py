@@ -140,16 +140,39 @@ class Personnage:
                 self.frame_index = 0
                 self.action_courante = "idle"
 
+    def frappe(self, adversaire):
+        """
+        Fait attaquer ce personnage sur un adversaire : déclenche l'animation
+        d'attaque de ce personnage, puis réduit les PV courants de l'adversaire
+        de la force de ce personnage, sans jamais descendre en dessous de 0.
+        Utilisez les accesseurs de l'adversaire (get_pv_courant/set_pv_courant)
+        plutôt que d'accéder directement à ses attributs, pour respecter
+        l'encapsulation. Vous pouvez aussi changer adversaire.action_courante
+        et adversaire.frame_index, par exemple pour lui donner une animation
+        de personnage touché (si vous avez une action dédiée dans ses frames).
+
+        Paramètres :
+        -----------
+            adversaire (Personnage) : le personnage qui reçoit le coup.
+
+        Ne retourne rien.
+        """
+        # À compléter !
+        pass
 
 def jeu():
     FRAMES_PERSO1 = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+    FRAMES_PERSO2 = {"idle": 10, "marche": 6, "attaque": 4}
+    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
 
     continuer = True
     while continuer:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 continuer = False
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                perso1.frappe(perso2)
 
         ecran.fill((20, 30, 40))
         perso1.animer()
@@ -161,6 +184,11 @@ if __name__ == "__main__":
     def test_personnage():
         FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
         perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
+        FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
+        perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2", FRAMES_PERSO2, (150, 150), 250, 25)
+        perso2.animer()
+        ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get_position())
+        ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get_position())
         print("Nom :", perso1.get("nom"))
         print("PV courants :", perso1.get("pv_courant"))
     test_personnage()
