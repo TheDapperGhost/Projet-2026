@@ -88,7 +88,7 @@ class Personnage:
         dernier_changement. À vous d'ajouter le reste.
         """
         self.frames = {}
-        for action in ["idle", "marche", "attaque"]:
+        for action in ["idle", "marche", "attaque", "hurt"]:
             self.frames[action] = charger_feuille_sprites(
                 dossier_images + "/" + action + ".bmp",
                 frames_par_action[action], taille_sprite)
@@ -156,10 +156,14 @@ class Personnage:
 
         Ne retourne rien.
         """
+        self.frame_index = 0
         self.action_courante = "attaque"
+
+        adversaire.set("frame_index", 0)
         adversaire.set("action_courante", "hurt")
-        if adversaire.get("action_courante") == 'en_defense':
+        if adversaire.get("en_defense") == True:
             adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force//2, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
+            adversaire.set("en_defense", False)
         else:
             adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
     
@@ -171,10 +175,14 @@ class Personnage:
         Ne prend pas de paramètre (à part self) et ne retourne rien, mais doit
         mettre à jour self.en_defense.
         """
-        # À compléter !
-        adversaire.set("action_courante", "attaque")
+
+        '''adversaire.set("frame_index", 0)
+        adversaire.set("action_courante", "attaque")'''
+
+        self.frame_index = 0
         self.action_courante = "hurt"
-        self.pv_courant = max(self.pv_courant - adversaire.get("force"), 0)
+        self.en_defense = True
+        #self.pv_courant = max((self.pv_courant - adversaire.get("force"))//2, 0)
 
 def jeu():
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
@@ -192,14 +200,18 @@ def jeu():
                 perso1.frappe(perso2)
             if event.type == pygame.KEYDOWN and event.key == pygame.K_d:
                 perso1.se_defendre(perso2)
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                continuer = False
 
         ecran.fill((20, 30, 40))
         perso1.animer()
         image_actuelle = perso1.frames[perso1.action_courante][perso1.frame_index]
         ecran.blit(image_actuelle, perso1.get("position"))
+
         perso2.animer()
         image_actuelle = perso2.frames[perso2.action_courante][perso2.frame_index]
         ecran.blit(image_actuelle, perso2.get("position"))
+
         pygame.display.flip()
 
 if __name__ == "__main__":
