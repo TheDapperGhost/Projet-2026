@@ -157,16 +157,31 @@ class Personnage:
         Ne retourne rien.
         """
         self.action_courante = "attaque"
-        adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
         adversaire.set("action_courante", "hurt")
+        if adversaire.get("action_courante") == 'en_defense':
+            adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force//2, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
+        else:
+            adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
+    
+    def se_defendre(self, adversaire):
+        """
+        Fait passer ce personnage en position de défense : le prochain coup
+        qu'il recevra sera réduit de moitié.
 
+        Ne prend pas de paramètre (à part self) et ne retourne rien, mais doit
+        mettre à jour self.en_defense.
+        """
+        # À compléter !
+        adversaire.set("action_courante", "attaque")
+        self.action_courante = "hurt"
+        self.pv_courant = max(self.pv_courant - adversaire.get("force"), 0)
 
 def jeu():
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
     perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
-''' # car déjà définis dans if __name__ == "__main__"
+''' # car déjà définis dans if __name__ == "__main__" #parce que déjà fait dans __name__ == "__main__"
 
     continuer = True
     while continuer:
@@ -175,11 +190,16 @@ def jeu():
                 continuer = False
             if event.type == pygame.KEYDOWN and event.key == pygame.K_UP:
                 perso1.frappe(perso2)
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_d:
+                perso1.se_defendre(perso2)
 
         ecran.fill((20, 30, 40))
         perso1.animer()
         image_actuelle = perso1.frames[perso1.action_courante][perso1.frame_index]
         ecran.blit(image_actuelle, perso1.get("position"))
+        perso2.animer()
+        image_actuelle = perso2.frames[perso2.action_courante][perso2.frame_index]
+        ecran.blit(image_actuelle, perso2.get("position"))
         pygame.display.flip()
 
 if __name__ == "__main__":
@@ -188,9 +208,9 @@ if __name__ == "__main__":
         print("PV courants :", perso1.get("pv_courant"))'''
     
     FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
-    FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
+    FRAMES_PERSO2: dict[str, int] = {"idle": 4, "marche": 7, "attaque": 6, "hurt": 5}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
-    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
+    perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
     perso2.animer()
     ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get("position"))
     ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get("position"))
