@@ -8,6 +8,14 @@ ecran = pygame.display.set_mode((largeur, hauteur))
 pygame.display.set_caption("Combat - Pokémon tour par tour")
 
 DUREE_FRAME = 130  # duree d'affichage (en ms) d'une frame d'animation avant de passer a la suivante
+police = pygame.font.Font(None, 32)
+COULEUR_TEXTE = (255, 255, 255)
+COULEUR_PV = (255, 0, 0)
+COULEUR_BARRE_HAUTE = (0, 255, 0)
+COULEUR_BARRE_MOYENNE = (255, 165, 0)
+COULEUR_BARRE_BASSE = (255, 0, 0)
+LARGEUR_BARRE_MAX = 100
+HAUTEUR_BARRE = 20
 
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
@@ -38,6 +46,45 @@ def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
         images.append(frame)
     return images
 
+def couleur_barre_vie(pourcentage_pv):
+    """
+    Choisit la couleur de la barre de vie en fonction du pourcentage de PV
+    restants, pour prévenir visuellement le joueur quand un personnage est en
+    danger.
+
+    Paramètres :
+    -----------
+        pourcentage_pv (float) : proportion de PV restants, entre 0 et 1
+            (par exemple 0.8 pour 80% des PV).
+
+    Retourne :
+    -------
+        Un tuple de couleur RGB : COULEUR_BARRE_HAUTE si pourcentage_pv > 0.5,
+        COULEUR_BARRE_MOYENNE si pourcentage_pv > 0.2, COULEUR_BARRE_BASSE sinon.
+    """
+    if pourcentage_pv > 0.5:
+        return COULEUR_BARRE_HAUTE
+    if pourcentage_pv > 0.2:
+        return COULEUR_BARRE_MOYENNE
+    else:
+        return COULEUR_BARRE_BASSE
+
+def dessiner_barre_vie(ecran, personnage, x, y):
+    """
+    Dessine à l'écran, à la position (x, y), le nom, les PV (en texte) et la
+    barre de vie colorée (verte/orange/rouge selon les PV restants) d'un
+    personnage. Vous n'avez pas besoin de comprendre le détail de cette
+    fonction, il vous suffira de l'appeler avec un personnage et une position.
+    """
+    texte_nom = police.render(personnage.get_nom(), True, COULEUR_TEXTE)
+    ecran.blit(texte_nom, (x, y))
+    texte_pv = police.render(str(personnage.get_pv_courant()) + "/" + str(personnage.get_pv_initial()), True, COULEUR_PV)
+    ecran.blit(texte_pv, (x, y + 25))
+    pourcentage_pv = personnage.get_pv_courant() / personnage.get_pv_initial()
+    largeur_actuelle = pourcentage_pv * LARGEUR_BARRE_MAX
+    pygame.draw.rect(ecran, couleur_barre_vie(pourcentage_pv), (x, y + 50, largeur_actuelle, HAUTEUR_BARRE))
+
+
 def nombre_total_frames(frames_par_action: dict):
     """
     Calcule le nombre total de frames (toutes actions confondues) d'un
@@ -53,7 +100,6 @@ def nombre_total_frames(frames_par_action: dict):
         Le nombre total de frames (int), en additionnant les valeurs du
         dictionnaire.
     """
-    # À compléter !
     result = 0
     for i in frames_par_action.values():
         result += i
@@ -211,6 +257,9 @@ def jeu():
         perso2.animer()
         image_actuelle = perso2.frames[perso2.action_courante][perso2.frame_index]
         ecran.blit(image_actuelle, perso2.get("position"))
+        dessiner_barre_vie(ecran, perso1, 50, 500)
+        dessiner_barre_vie(ecran, perso2, 600, 500)
+
 
         pygame.display.flip()
 
@@ -229,3 +278,4 @@ if __name__ == "__main__":
 
     jeu()
     pygame.quit()
+
