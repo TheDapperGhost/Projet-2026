@@ -1,5 +1,4 @@
-import pygame  # noqa: I001
-import os  # noqa: F401
+import pygame
 
 pygame.init()
 #### Paramètres liés à la fenêtre ####
