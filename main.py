@@ -75,11 +75,11 @@ def dessiner_barre_vie(ecran, personnage, x, y):
     personnage. Vous n'avez pas besoin de comprendre le détail de cette
     fonction, il vous suffira de l'appeler avec un personnage et une position.
     """
-    texte_nom = police.render(personnage.get_nom(), True, COULEUR_TEXTE)
+    texte_nom = police.render(personnage.get("nom"), True, COULEUR_TEXTE)
     ecran.blit(texte_nom, (x, y))
-    texte_pv = police.render(str(personnage.get_pv_courant()) + "/" + str(personnage.get_pv_initial()), True, COULEUR_PV)
+    texte_pv = police.render(str(personnage.get("pv_courant")) + "/" + str(personnage.get("pv_initial")), True, COULEUR_PV)
     ecran.blit(texte_pv, (x, y + 25))
-    pourcentage_pv = personnage.get_pv_courant() / personnage.get_pv_initial()
+    pourcentage_pv = personnage.get("pv_courant") / personnage.get("pv_initial")
     largeur_actuelle = pourcentage_pv * LARGEUR_BARRE_MAX
     pygame.draw.rect(ecran, couleur_barre_vie(pourcentage_pv), (x, y + 50, largeur_actuelle, HAUTEUR_BARRE))
 
@@ -225,9 +225,7 @@ class Personnage:
         adversaire.set("action_courante", "attaque")'''
 
         self.frame_index = 0
-        self.action_courante = "hurt"
         self.en_defense = True
-        #self.pv_courant = max((self.pv_courant - adversaire.get("force"))//2, 0)
 
 def jeu():
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
@@ -277,4 +275,5 @@ if __name__ == "__main__":
 
     jeu()
     pygame.quit()
+
 
