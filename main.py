@@ -7,12 +7,14 @@ ecran = pygame.display.set_mode((largeur, hauteur))
 pygame.display.set_caption("Combat - Pokémon tour par tour")
 
 DUREE_FRAME = 130  # duree d'affichage (en ms) d'une frame d'animation avant de passer a la suivante
-police = pygame.font.Font(None, 32)
+police = pygame.font.SysFont("Poppins", 32)
 COULEUR_TEXTE = (255, 255, 255)
 COULEUR_PV = (255, 0, 0)
 COULEUR_BARRE_HAUTE = (0, 255, 0)
 COULEUR_BARRE_MOYENNE = (255, 165, 0)
 COULEUR_BARRE_BASSE = (255, 0, 0)
+COULEUR_MENU = (0, 0, 255)
+COULEUR_SELECTION = (255, 200, 0)
 LARGEUR_BARRE_MAX = 100
 HAUTEUR_BARRE = 20
 
@@ -103,6 +105,23 @@ def nombre_total_frames(frames_par_action: dict):
     for i in frames_par_action.values():
         result += i
     return result
+
+def charger_arene(chemin_fichier):
+    """
+    Charge une image de fond d'arène et la redimensionne à la taille de la
+    fenêtre de jeu.
+
+    Paramètres :
+    -----------
+        chemin_fichier (str) : chemin du fichier image de l'arène (par
+            exemple "images/arenes/ciel.jpg").
+
+    Retourne :
+    -------
+        L'image Pygame (Surface), redimensionnée à (largeur, hauteur).
+    """
+    image = pygame.image.load(chemin_fichier).convert()
+    return pygame.transform.scale(image, (largeur, hauteur))
 
 class Personnage:
     def __init__(self, nom, position, dossier_images, frames_par_action, taille_sprite, pv_initial, force):
@@ -212,7 +231,7 @@ class Personnage:
         else:
             adversaire.set("pv_courant", (max(adversaire.get("pv_courant") - self.force, 0))) # enlève les PV de l'adversaire, mais pas en dessous de 0
     
-    def se_defendre(self, adversaire):
+    def se_defendre(self):
         """
         Fait passer ce personnage en position de défense : le prochain coup
         qu'il recevra sera réduit de moitié.
@@ -227,26 +246,117 @@ class Personnage:
         self.frame_index = 0
         self.en_defense = True
 
-def jeu():
+
+def jouer_tour(personnage_actif, personnage_adverse, action):
+    """
+    Exécute l'action choisie par le joueur actif pendant son tour.
+
+    Paramètres :
+    -----------
+        personnage_actif (Personnage) : le personnage dont c'est le tour.
+        personnage_adverse (Personnage) : l'autre personnage.
+        action (str) : l'action choisie, "Attaquer" ou "Se defendre".
+
+    Ne retourne rien, mais doit : si action vaut "Attaquer", faire attaquer
+    personnage_actif sur personnage_adverse (méthode frappe) ; si action vaut
+    "Se defendre", faire passer personnage_actif en défense (méthode
+    se_defendre).
+    """
+    # À compléter !
+    if action == "Attaquer":
+        personnage_actif.frappe(personnage_adverse)
+    elif action == "Se defendre":
+        personnage_actif.se_defendre()
+
+
+def creer_bouton_texte(texte, largeur=160, hauteur=40):
+    """
+    Crée un bouton sous forme d'image (Surface Pygame) à partir d'un simple
+    texte, pour l'utiliser dans un MenuBoutons. Vous n'avez pas besoin de
+    comprendre le détail de cette fonction.
+    """
+    image = pygame.Surface((largeur, hauteur))
+    image.fill(COULEUR_MENU)
+    texte_rendu = police.render(texte, True, COULEUR_TEXTE)
+    image.blit(texte_rendu, (largeur // 2 - texte_rendu.get_width() // 2,
+                              hauteur // 2 - texte_rendu.get_height() // 2))
+    return image
+
+
+class MenuBoutons:
+    # Classe fournie telle quelle : vous n'avez pas besoin de la modifier ni de
+    # comprendre chaque ligne, seulement de savoir l'utiliser (voir plus bas).
+    def __init__(self, x, y, boutons, espacement=10):
+        self.x = x
+        self.y = y
+        self.espacement = espacement
+        self.images = []
+        self.valeurs = []
+        for valeur, visuel in boutons:
+            if isinstance(visuel, str):
+                image = creer_bouton_texte(visuel)
+            else:
+                image = visuel
+            self.images.append(image)
+            self.valeurs.append(valeur)
+        self.selection = None
+
+    def rects(self):
+        rects = []
+        decalage = self.x
+        for image in self.images:
+            rects.append(pygame.Rect(decalage, self.y, image.get_width(), image.get_height()))
+            decalage += image.get_width() + self.espacement
+        return rects
+
+    def afficher(self, ecran):
+        for valeur, image, rect in zip(self.valeurs, self.images, self.rects()):
+            ecran.blit(image, rect)
+            if valeur == self.selection:
+                pygame.draw.rect(ecran, COULEUR_SELECTION, rect, 4)
+
+    def gerer_clic(self, event):
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            for valeur, rect in zip(self.valeurs, self.rects()):
+                if rect.collidepoint(event.pos):
+                    self.selection = valeur
+
+
+def jeu(arene):
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     FRAMES_PERSO2: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt": 4}
     perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso1/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
 ''' # car déjà définis dans if __name__ == "__main__" #parce que déjà fait dans __name__ == "__main__"
 
+    menu = MenuBoutons(325, 450, [("Attaquer", "Attaquer"), ("Se defendre", "Se defendre")])
+    joueurs = [perso1, perso2]
+    tour_actuel = 0
+
     continuer = True
     while continuer:
+        joueur_actif = joueurs[tour_actuel]
+        joueur_adverse = joueurs[1 - tour_actuel]
+        
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 continuer = False
             if event.type == pygame.KEYDOWN and event.key == pygame.K_UP:
                 perso1.frappe(perso2)
             if event.type == pygame.KEYDOWN and event.key == pygame.K_d:
-                perso1.se_defendre(perso2)
+                perso1.se_defendre()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 continuer = False
-
-        ecran.fill((20, 30, 40))
+            
+            menu.gerer_clic(event)
+            if menu.selection is not None:
+                jouer_tour(joueur_actif, joueur_adverse, menu.selection)
+                tour_actuel = 1 - tour_actuel
+                menu.selection = None
+                
+        fond = charger_arene("images/arenes/" + arene + ".jpg")
+        
+        ecran.blit(fond, (0, 0))
         perso1.animer()
         image_actuelle = perso1.frames[perso1.action_courante][perso1.frame_index]
         ecran.blit(image_actuelle, perso1.get("position"))
@@ -257,8 +367,10 @@ def jeu():
         dessiner_barre_vie(ecran, perso1, 50, 500)
         dessiner_barre_vie(ecran, perso2, 600, 500)
 
-
+        menu.afficher(ecran)
         pygame.display.flip()
+        
+
 
 if __name__ == "__main__":
     '''def test_personnage():
@@ -273,7 +385,6 @@ if __name__ == "__main__":
     ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get("position"))
     ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get("position"))
 
-    jeu()
+    jeu("planete-jupiter-2")
     pygame.quit()
-
 
