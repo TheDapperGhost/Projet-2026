@@ -160,7 +160,8 @@ def dessiner_tour(ecran, personnage_actif):
     un texte du style "C'est à <nom> de jouer !" en haut de l'écran.
     """
     # À compléter !
-    pass
+    texte = police.render(f"C'est à {personnage_actif.get("nom")} de jouer !", True, COULEUR_TEXTE)
+    ecran.blit(texte, (largeur // 2 - 150, 20))
 
 class Personnage:
     def __init__(self, nom, position, dossier_images, frames_par_action, taille_sprite, pv_initial, force):
