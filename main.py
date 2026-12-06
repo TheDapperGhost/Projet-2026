@@ -364,10 +364,6 @@ def jeu(arene):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 continuer = False
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_UP:
-                perso1.frappe(perso2)
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_d:
-                perso1.se_defendre()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 continuer = False
             
