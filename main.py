@@ -146,6 +146,22 @@ def survol_bouton(rect):
     x, y = pygame.mouse.get_pos()
     return rect.collidepoint(x, y)
 
+def dessiner_tour(ecran, personnage_actif):
+    """
+    Affiche en haut de l'écran un texte indiquant à qui c'est le tour de
+    jouer.
+
+    Paramètres :
+    -----------
+        ecran (Surface) : la fenêtre du jeu.
+        personnage_actif (Personnage) : le personnage dont c'est le tour.
+
+    Ne retourne rien, mais doit afficher (avec police.render puis ecran.blit)
+    un texte du style "C'est à <nom> de jouer !" en haut de l'écran.
+    """
+    # À compléter !
+    pass
+
 class Personnage:
     def __init__(self, nom, position, dossier_images, frames_par_action, taille_sprite, pv_initial, force):
         """
@@ -344,6 +360,30 @@ class MenuBoutons:
                 if rect.collidepoint(event.pos):
                     self.selection = valeur
 
+def ecran_fin(gagnant):
+    """
+    Affiche l'écran de fin de partie : annonce le nom du gagnant et propose un
+    bouton "Rejouer" qui relance l'écran d'accueil. Vous n'avez pas besoin de
+    comprendre le détail de cette fonction, il vous suffira de l'appeler avec
+    le personnage gagnant.
+    """
+    bouton_rejouer = pygame.Rect(largeur // 2 - 100, hauteur // 2 + 20, 200, 50)
+    continuer = True
+    while continuer:
+        ecran.fill((10, 10, 10))
+        texte_gagnant = police.render(gagnant.get("nom") + " gagne !", True, COULEUR_TEXTE)
+        ecran.blit(texte_gagnant, (largeur // 2 - 100, hauteur // 2 - 50))
+        pygame.draw.rect(ecran, COULEUR_BOUTON, bouton_rejouer)
+        texte_bouton = police.render("Rejouer", True, COULEUR_TEXTE)
+        ecran.blit(texte_bouton, (bouton_rejouer.x + 40, bouton_rejouer.y + 15))
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                continuer = False
+            if event.type == pygame.MOUSEBUTTONDOWN and bouton_rejouer.collidepoint(event.pos):
+                    return ecran_accueil()
+
+        pygame.display.flip()
 
 def jeu(arene):
     '''FRAMES_PERSO1: dict[str, int] = {"idle": 10, "marche": 16, "attaque": 7, "hurt" : 4}
@@ -386,8 +426,15 @@ def jeu(arene):
         dessiner_barre_vie(ecran, perso1, 50, 500)
         dessiner_barre_vie(ecran, perso2, 600, 500)
 
+        dessiner_tour(ecran, joueur_actif)
+
         menu.afficher(ecran)
         pygame.display.flip()
+
+        if perso2.get("pv_courant") <= 0:
+            return ecran_fin(perso1)
+        if perso1.get("pv_courant") <= 0:
+            return ecran_fin(perso2)
         
 def miniature_arene(nom):
     image = pygame.image.load("images/arenes/" + nom + ".jpg").convert()
