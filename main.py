@@ -13,10 +13,15 @@ COULEUR_PV = (255, 0, 0)
 COULEUR_BARRE_HAUTE = (0, 255, 0)
 COULEUR_BARRE_MOYENNE = (255, 165, 0)
 COULEUR_BARRE_BASSE = (255, 0, 0)
+COULEUR_BOUTON = (0, 0, 255)
+COULEUR_BOUTON_SURVOL = (80, 80, 255)
 COULEUR_MENU = (0, 0, 255)
 COULEUR_SELECTION = (255, 200, 0)
 LARGEUR_BARRE_MAX = 100
 HAUTEUR_BARRE = 20
+
+# Noms de vos images d'arènes (sans le .jpg), dans le dossier images/arenes/
+arenes = ["planete-jupiter-2", "spaceship"]
 
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
@@ -122,6 +127,24 @@ def charger_arene(chemin_fichier):
     """
     image = pygame.image.load(chemin_fichier).convert()
     return pygame.transform.scale(image, (largeur, hauteur))
+
+def survol_bouton(rect):
+    """
+    Indique si la souris est actuellement au-dessus d'un rectangle (utile pour
+    donner un retour visuel avant même le clic).
+
+    Paramètres :
+    -----------
+        rect (pygame.Rect) : le rectangle à tester (par exemple un bouton).
+
+    Retourne :
+    -------
+        True si la position actuelle de la souris (pygame.mouse.get_pos())
+        est à l'intérieur de rect, False sinon.
+    """
+    # À compléter !
+    x, y = pygame.mouse.get_pos()
+    return rect.collidepoint(x, y)
 
 class Personnage:
     def __init__(self, nom, position, dossier_images, frames_par_action, taille_sprite, pv_initial, force):
@@ -370,6 +393,34 @@ def jeu(arene):
         menu.afficher(ecran)
         pygame.display.flip()
         
+def miniature_arene(nom):
+    image = pygame.image.load("images/arenes/" + nom + ".jpg").convert()
+    return pygame.transform.scale(image, (150, 90))
+
+def ecran_accueil():
+    bouton_start = pygame.Rect(320, 200, 200, 50)
+    menu = MenuBoutons(100, 270, [(nom, miniature_arene(nom)) for nom in arenes])
+    menu.selection = arenes[0]
+
+    continuer = True
+    while continuer:
+        ecran.fill((20, 20, 40))
+        couleur_actuelle = COULEUR_BOUTON_SURVOL if survol_bouton(bouton_start) else COULEUR_BOUTON
+        pygame.draw.rect(ecran, couleur_actuelle, bouton_start)
+        texte_start = police.render("Start", True, COULEUR_TEXTE)
+        ecran.blit(texte_start, (390, 215))
+        menu.afficher(ecran)
+
+        for event in pygame.event.get():
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                continuer = False
+            if event.type == pygame.QUIT:
+                continuer = False
+            if event.type == pygame.MOUSEBUTTONDOWN and bouton_start.collidepoint(event.pos):
+                    return jeu(menu.selection)
+            menu.gerer_clic(event)
+
+        pygame.display.flip()
 
 
 if __name__ == "__main__":
@@ -381,10 +432,12 @@ if __name__ == "__main__":
     FRAMES_PERSO2: dict[str, int] = {"idle": 4, "marche": 7, "attaque": 6, "hurt": 5}
     perso1 = Personnage("Lithia la Féroce", (100, 300), "images/perso1/Sprites", FRAMES_PERSO1, (150, 150), 250, 20)
     perso2 = Personnage("Darian la Lame d'Acier", (600, 300), "images/perso2/Sprites", FRAMES_PERSO2, (150, 150), 250, 25)
-    perso2.animer()
+    #perso2.animer()
     ecran.blit(perso1.frames[perso1.action_courante][perso1.frame_index], perso1.get("position"))
     ecran.blit(perso2.frames[perso2.action_courante][perso2.frame_index], perso2.get("position"))
 
-    jeu("planete-jupiter-2")
+    #jeu("planete-jupiter-2")
+
+    ecran_accueil()
     pygame.quit()
 
