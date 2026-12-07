@@ -394,6 +394,9 @@ def ecran_fin(gagnant):
     voile = pygame.Surface((largeur, hauteur), pygame.SRCALPHA)
     voile.fill((0, 0, 0, 110))
     
+    perso1.set("pv_courant", perso1.get("pv_initial"))
+    perso2.set("pv_courant", perso2.get("pv_initial"))
+
     continuer = True
     while continuer:
         temps_frame += horloge.tick(60)
@@ -515,4 +518,3 @@ if __name__ == "__main__":
 
     ecran_accueil()
     pygame.quit()
-
