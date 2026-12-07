@@ -1,4 +1,5 @@
 import pygame
+from PIL import Image, ImageSequence
 
 pygame.init()
 #### Paramètres liés à la fenêtre ####
@@ -127,6 +128,22 @@ def charger_arene(chemin_fichier):
     """
     image = pygame.image.load(chemin_fichier).convert()
     return pygame.transform.scale(image, (largeur, hauteur))
+
+def charger_gif(chemin_fichier, taille):
+    frames = []
+    durees = []
+    with Image.open(chemin_fichier) as gif:
+        for frame in ImageSequence.Iterator(gif):
+            image = frame.convert("RGBA")
+            surface = pygame.image.fromstring(image.tobytes(), image.size, "RGBA")
+            facteur = max(taille[0] / image.width, taille[1] / image.height)
+            taille_image = (round(image.width * facteur), round(image.height * facteur))
+            surface = pygame.transform.smoothscale(surface, taille_image)
+            fond = pygame.Surface(taille, pygame.SRCALPHA)
+            fond.blit(surface, ((taille[0] - taille_image[0]) // 2, (taille[1] - taille_image[1]) // 2))
+            frames.append(fond)
+            durees.append(max(10, frame.info.get("duration", 100)))
+    return frames, durees
 
 def survol_bouton(rect):
     """
@@ -369,12 +386,26 @@ def ecran_fin(gagnant):
     le personnage gagnant.
     """
     bouton_rejouer = pygame.Rect(largeur // 2 - 100, hauteur // 2 + 20, 200, 50)
+
+    frames_fond, durees_frames = charger_gif("images/rickroll-roll.gif", (largeur, hauteur))
+    indice_frame = 0
+    temps_frame = 0
+    horloge = pygame.time.Clock()
+    voile = pygame.Surface((largeur, hauteur), pygame.SRCALPHA)
+    voile.fill((0, 0, 0, 110))
+    
     continuer = True
     while continuer:
-        ecran.fill((10, 10, 10))
+        temps_frame += horloge.tick(60)
+        while temps_frame >= durees_frames[indice_frame]:
+            temps_frame -= durees_frames[indice_frame]
+            indice_frame = (indice_frame + 1) % len(frames_fond)
+
+        ecran.blit(frames_fond[indice_frame], (0, 0))
+        ecran.blit(voile, (0, 0))
         texte_gagnant = police.render(gagnant.get("nom") + " gagne !", True, COULEUR_TEXTE)
         ecran.blit(texte_gagnant, (largeur // 2 - 100, hauteur // 2 - 50))
-        pygame.draw.rect(ecran, COULEUR_BOUTON, bouton_rejouer)
+        pygame.draw.rect(ecran, COULEUR_BOUTON_SURVOL if survol_bouton(bouton_rejouer) else COULEUR_BOUTON, bouton_rejouer)
         texte_bouton = police.render("Rejouer", True, COULEUR_TEXTE)
         ecran.blit(texte_bouton, (bouton_rejouer.x + 40, bouton_rejouer.y + 15))
 
