@@ -1,0 +1,8 @@
+iniconfig==2.3.1
+packaging==26.3
+pillow==13.0.0
+pluggy==1.7.0
+-e file:///home/rapala/Documents/Code/python/Projets/Projet-2026
+pygame==2.6.1
+pygments==2.21.0
+pytest==9.1.1

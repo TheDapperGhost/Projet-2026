@@ -22,7 +22,7 @@ LARGEUR_BARRE_MAX = 100
 HAUTEUR_BARRE = 20
 
 # Noms de vos images d'arènes (sans le .jpg), dans le dossier images/arenes/
-arenes = ["planete-jupiter-2", "spaceship"]
+arenes = ["planete-jupiter-2", "spaceship", "arene boxe", "jungle", "japon"]
 
 def charger_feuille_sprites(chemin_fichier, nombre_frames, taille):
     """
