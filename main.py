@@ -394,6 +394,8 @@ def ecran_fin(gagnant):
     # réinitialisation des pv
     perso1.set("pv_courant", perso1.get("pv_initial"))
     perso2.set("pv_courant", perso2.get("pv_initial"))
+    perso1.set("action_courante", "idle")
+    perso2.set("action_courante", "idle")
 
     continuer = True
     while continuer:
@@ -514,4 +516,5 @@ if __name__ == "__main__":
 
     ecran_accueil()
     pygame.quit()
+
 
