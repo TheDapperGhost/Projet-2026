@@ -477,7 +477,7 @@ def miniature_arene(nom):
 
 def ecran_accueil():
     bouton_start = pygame.Rect(320, 200, 200, 50)
-    menu = MenuBoutons(100, 270, [(nom, miniature_arene(nom)) for nom in arenes])
+    menu = MenuBoutons(30, 270, [(nom, miniature_arene(nom)) for nom in arenes])
     menu.selection = arenes[0]
 
     continuer = True
