@@ -368,6 +368,8 @@ class MenuBoutons:
             ecran.blit(image, rect)
             if valeur == self.selection:
                 pygame.draw.rect(ecran, COULEUR_SELECTION, rect, 4)
+            if rect.collidepoint(pygame.mouse.get_pos()):
+                pygame.draw.rect(ecran, COULEUR_BOUTON_SURVOL, rect, 4)
 
     def gerer_clic(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -391,7 +393,7 @@ def ecran_fin(gagnant):
     voile = pygame.Surface((largeur, hauteur), pygame.SRCALPHA)
     voile.fill((0, 0, 0, 110))
     
-    # réinitialisation des pv
+    # réinitialisation
     perso1.set("pv_courant", perso1.get("pv_initial"))
     perso2.set("pv_courant", perso2.get("pv_initial"))
     perso1.set("action_courante", "idle")
@@ -516,5 +518,3 @@ if __name__ == "__main__":
 
     ecran_accueil()
     pygame.quit()
-
-
