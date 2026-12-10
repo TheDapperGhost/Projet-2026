@@ -159,7 +159,6 @@ def survol_bouton(rect):
         True si la position actuelle de la souris (pygame.mouse.get_pos())
         est à l'intérieur de rect, False sinon.
     """
-    # À compléter !
     x, y = pygame.mouse.get_pos()
     return rect.collidepoint(x, y)
 
@@ -176,8 +175,7 @@ def dessiner_tour(ecran, personnage_actif):
     Ne retourne rien, mais doit afficher (avec police.render puis ecran.blit)
     un texte du style "C'est à <nom> de jouer !" en haut de l'écran.
     """
-    # À compléter !
-    texte = police.render(f"C'est à {personnage_actif.get("nom")} de jouer !", True, COULEUR_TEXTE)
+    texte = police.render(f"C'est à {personnage_actif.get('nom')} de jouer !", True, COULEUR_TEXTE)
     ecran.blit(texte, (largeur // 2 - 150, 20))
 
 class Personnage:
@@ -319,7 +317,6 @@ def jouer_tour(personnage_actif, personnage_adverse, action):
     "Se defendre", faire passer personnage_actif en défense (méthode
     se_defendre).
     """
-    # À compléter !
     if action == "Attaquer":
         personnage_actif.frappe(personnage_adverse)
     elif action == "Se defendre":
@@ -394,6 +391,7 @@ def ecran_fin(gagnant):
     voile = pygame.Surface((largeur, hauteur), pygame.SRCALPHA)
     voile.fill((0, 0, 0, 110))
     
+    # réinitialisation des pv
     perso1.set("pv_courant", perso1.get("pv_initial"))
     perso2.set("pv_courant", perso2.get("pv_initial"))
 
@@ -413,7 +411,7 @@ def ecran_fin(gagnant):
         ecran.blit(texte_bouton, (bouton_rejouer.x + 40, bouton_rejouer.y + 15))
 
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 continuer = False
             if event.type == pygame.MOUSEBUTTONDOWN and bouton_rejouer.collidepoint(event.pos):
                     return ecran_accueil()
@@ -437,9 +435,7 @@ def jeu(arene):
         joueur_adverse = joueurs[1 - tour_actuel]
         
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                continuer = False
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 continuer = False
             
             menu.gerer_clic(event)
@@ -518,3 +514,4 @@ if __name__ == "__main__":
 
     ecran_accueil()
     pygame.quit()
+
